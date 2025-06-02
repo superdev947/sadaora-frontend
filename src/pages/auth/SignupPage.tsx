@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
-import { toast } from 'react-toastify'
 
 import {
   Alert,
@@ -69,9 +68,6 @@ export default function SignupPage() {
     onSubmit: async values => {
       try {
         await signup(values.email, values.password, values.name)
-        toast.success('Please verify your email', {
-          autoClose: 2000
-        })
         navigate('/family')
       } catch (error) {
         if (isAxiosError(error)) {
